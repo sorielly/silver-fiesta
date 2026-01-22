@@ -1,0 +1,26 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy package files
+COPY package.json ./
+COPY packages/backend/package.json ./packages/backend/
+COPY packages/shared/package.json ./packages/shared/
+
+# Install dependencies
+RUN npm install --workspaces
+
+# Copy source code
+COPY packages/backend ./packages/backend
+COPY packages/shared ./packages/shared
+
+# Build shared package
+WORKDIR /app/packages/shared
+RUN npm run build
+
+# Return to app root
+WORKDIR /app
+
+EXPOSE 3000
+
+CMD ["npm", "run", "dev:backend"]

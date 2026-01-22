@@ -1,0 +1,252 @@
+{
+  "version": "1.6.4",
+  "artifact": "requirements_manifest",
+  "global_components": {
+    "bottom_tab_router": {
+      "Home": "LEAGUE_HOME",
+      "Lineup": "LINEUP_DAILY",
+      "Players": "PLAYERS_LIST",
+      "League": "LEAGUE_HUB",
+      "Profile": "PROFILE_HOME"
+    },
+    "states_required_everywhere": [
+      "loading",
+      "empty",
+      "error",
+      "offline_readonly"
+    ],
+    "standard_error_shape": {
+      "status_to_code": {
+        "400": "INVALID_REQUEST",
+        "401": "UNAUTHENTICATED",
+        "403": "FORBIDDEN",
+        "404": "NOT_FOUND",
+        "409": "CONFLICT",
+        "422": "RULE_VIOLATION",
+        "429": "RATE_LIMITED",
+        "500": "SERVER_ERROR"
+      }
+    },
+    "deeplinks_supported": [
+      "/invite/{invite_code}",
+      "/league/{league_id}",
+      "/league/{league_id}/standings",
+      "/league/{league_id}/team/{team_id}",
+      "/league/{league_id}/matchup/{matchup_id}",
+      "/league/{league_id}/team/{team_id}/lineup/{YYYY-MM-DD}",
+      "/player/{player_id}",
+      "/league/{league_id}/trade/{trade_id}",
+      "/league/{league_id}/waivers",
+      "/league/{league_id}/activity",
+      "/league/{league_id}/settings/versions/{version_id}/diff",
+      "/profile"
+    ],
+    "websocket_auth": {
+      "method": "AUTHORIZATION_BEARER_HEADER",
+      "unauthorized_close_code": 4401
+    },
+    "websocket_contract": {
+      "channels": [
+        "draft:{draft_id}"
+      ],
+      "message_types": {
+        "DRAFT_STATE_UPDATED": "draft_state_payload",
+        "PICK_MADE": "draft_pick_payload",
+        "CLOCK_TICK": "draft_clock_payload",
+        "AUTOPICK_TOGGLED": "draft_autopick_payload"
+      },
+      "reconnect": {
+        "client_must_refetch_endpoints": [
+          "E_DRAFT_STATE"
+        ],
+        "server_sends_snapshot_on_subscribe": true
+      }
+    },
+    "logout": {
+      "mode": "CLIENT_ONLY_CLEAR_TOKENS_AND_RESET_TO_LOGIN",
+      "endpoint": null
+    },
+    "idempotency": {
+      "required_for_endpoints": [
+        "E_WAIVER_CLAIM_CREATE",
+        "E_TRADE_CREATE",
+        "E_TRADE_ACCEPT",
+        "E_TRADE_APPROVE",
+        "E_TRADE_REJECT",
+        "E_DRAFT_PICK",
+        "E_DRAFT_START",
+        "E_DRAFT_PAUSE",
+        "E_DRAFT_RESUME",
+        "E_FA_ADD",
+        "E_DROP_PLAYER",
+        "E_ADD_DROP",
+        "E_LINEUP_SET_DATE",
+        "E_LINEUP_MOVE",
+        "E_SETTINGS_CREATE_VERSION",
+        "E_TEAM_CLAIM",
+        "E_TEAM_ASSIGN_OWNER"
+      ]
+    },
+    "request_contract_rules": {
+      "path_params_authoritative": true,
+      "body_must_not_duplicate_path_params": true,
+      "if_body_duplicates_path_params_anyway_server_must_reject": true,
+      "rejection_code_for_param_mismatch": "INVALID_REQUEST"
+    }
+  },
+  "schemas": {},
+  "screens": [],
+  "endpoints": [],
+  "jobs": [],
+  "notification_types": [
+    "PLAYER_LOCKS_IN_30_MIN",
+    "GOALIE_CONFIRMED_STARTER",
+    "GOALIE_NOT_STARTING",
+    "INJURY_STATUS_CHANGED",
+    "WAIVER_RESULTS",
+    "TRADE_REVIEW_PENDING",
+    "TRADE_AUTO_APPROVED",
+    "STAT_CORRECTION_APPLIED",
+    "GAME_TIME_UPDATED"
+  ],
+  "rule_violation_codes": [
+    "LOCKED_PLAYER_MOVE_DISALLOWED",
+    "ROSTER_TRANSACTION_LOCKED_FOR_DATE",
+    "CANNOT_MAKE_PLAYER_ELIGIBLE_FOR_STARTED_GAME",
+    "TRANSACTION_ELIGIBILITY_DEFERRED_TO_NEXT_DATE",
+    "SLOT_OVER_CAPACITY",
+    "SLOT_ELIGIBILITY_MISMATCH",
+    "INJURY_SLOT_NOT_ELIGIBLE",
+    "NA_SLOT_NOT_ELIGIBLE",
+    "FARM_INELIGIBLE_PRESENT",
+    "ROSTER_FULL_REQUIRES_DROP",
+    "TRADE_MAKES_ROSTER_ILLEGAL",
+    "WAIVER_CLAIM_MAKES_ROSTER_ILLEGAL",
+    "ASSET_UNAVAILABLE",
+    "NOT_YOUR_TURN",
+    "PLAYER_ALREADY_DRAFTED",
+    "LINEUP_DATE_OUT_OF_RANGE",
+    "LINEUP_DATE_IN_PAST_READONLY",
+    "LEAGUE_FULL",
+    "INVITE_INVALID",
+    "INVITE_EXPIRED",
+    "ELIGIBILITY_OVERRIDE_FORBIDDEN",
+    "LOCK_OVERRIDE_FORBIDDEN",
+    "PROVIDER_DATA_STALE"
+  ],
+  "defaults": {
+    "league_timezone_iana": "America/Toronto",
+    "slot_types_enabled": {
+      "C": true,
+      "LW": true,
+      "RW": true,
+      "W": false,
+      "F": false,
+      "D": true,
+      "G": true,
+      "UTIL": false,
+      "BN": true,
+      "IR": true,
+      "IR_PLUS": false,
+      "NA": false,
+      "FARM": true
+    },
+    "slot_counts": {
+      "LW": 3,
+      "C": 3,
+      "RW": 3,
+      "D": 4,
+      "G": 2,
+      "BN": 5,
+      "IR": 2,
+      "UTIL": 0,
+      "W": 0,
+      "F": 0,
+      "IR_PLUS": 0,
+      "NA": 0,
+      "FARM": 5
+    },
+    "farm": {
+      "enabled": true,
+      "nhl_games_played_max": 69,
+      "enforcement": "SOFT"
+    },
+    "locks": {
+      "lineup_lock": {
+        "mode": "PER_PLAYER_GAME_START",
+        "strict_slot_lock": true
+      },
+      "roster_lock": {
+        "mode": "PER_PLAYER_GAME_START",
+        "transaction_effect_policy": "DEFER_ELIGIBILITY_TO_NEXT_DATE"
+      }
+    },
+    "waivers": {
+      "type": "ROLLING_DAILY_PROCESS",
+      "process_time_local": "12:00",
+      "waiver_days": 2,
+      "priority_init": "RANDOM",
+      "priority_rule": "MOVE_TO_END_ON_WIN"
+    },
+    "trades": {
+      "review_enabled": true,
+      "auto_approve_after_hours": 24
+    },
+    "scoring": {
+      "preset": "YAHOO_ESPN_STANDARD_POINTS",
+      "skater": {
+        "G": 3.0,
+        "A": 2.0,
+        "SOG": 0.4,
+        "HIT": 0.3,
+        "BLK": 0.3,
+        "PPP": 0.5,
+        "PLUS_MINUS": 0.5,
+        "PIM": 0.1
+      },
+      "goalie": {
+        "W": 3.0,
+        "OTL": 1.0,
+        "SV": 0.2,
+        "GA": -1.0,
+        "SO": 2.0
+      },
+      "shootout_rules": {
+        "count_shootout_goals_as_goals": false,
+        "count_shootout_assists_as_assists": false
+      }
+    },
+    "provider_freshness": {
+      "schedule_freshness_max_age_minutes": 120,
+      "live_game_freshness_max_age_seconds": 120,
+      "status_freshness_max_age_minutes": 180
+    },
+    "drafts": {
+      "startup": {
+        "type": "STARTUP",
+        "format": "SNAKE",
+        "order_policy": "RANDOM",
+        "rounds": 25,
+        "seconds_per_pick": 120,
+        "allow_autopick": true,
+        "autopick_strategy_default": "BEST_RANKED_AVAILABLE"
+      },
+      "rookie": {
+        "type": "ROOKIE",
+        "format": "LINEAR",
+        "order_policy": "REVERSE_STANDINGS",
+        "rounds": 5,
+        "seconds_per_pick": 120
+      }
+    },
+    "matchups": {
+      "policy": {
+        "week_start_day_local": "MONDAY",
+        "week_end_day_local": "SUNDAY",
+        "include_playoffs": false,
+        "tiebreaker_policy": "ALLOW_TIES",
+        "postponed_game_policy": "SCORED_WHEN_PLAYED_IN_MATCHUP_WEEK_BY_GAME_DATE_LOCAL"
+      }
+    }
+  }
+}

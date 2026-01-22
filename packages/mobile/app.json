@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "Fantasy NHL Dynasty",
+    "slug": "fantasy-nhl-dynasty",
+    "version": "1.6.5",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#000000"
+    },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.fantasynhl.dynasty"
+    },
+    "android": {
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#000000"
+      },
+      "package": "com.fantasynhl.dynasty"
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

@@ -3,7 +3,6 @@ import { nanoid } from 'nanoid';
 import { query } from '../database/db';
 import { AuthRequest } from '../middleware/auth';
 import { badRequest, notFound, ruleViolation } from '../middleware/error-handler';
-import { legalityComparator, RosterState } from '../services/legality-comparator';
 import {
   WaiverClaimCreateRequest,
   MutationResponse,
@@ -53,7 +52,8 @@ waiversRouter.get('/', async (req: AuthRequest, res, next) => {
     );
 
     // Calculate next processing time (simplified - would need proper timezone handling)
-    const next_run_at_local = new Date().toISOString().split('T')[0] + ' ' + waivers_config.process_time_local;
+    const process_time = waivers_config.process_time_local || '03:00:00';
+    const next_run_at_local = new Date().toISOString().split('T')[0] + ' ' + process_time;
 
     res.json({
       league_id,

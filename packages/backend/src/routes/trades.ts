@@ -476,8 +476,13 @@ async function processTrade(trade_id: string, league_id: string) {
   );
 
   const trade = tradeResult.rows[0];
-  const from_assets = trade.from_assets;
-  const to_assets = trade.to_assets;
+  // Parse JSON if needed (JSONB columns may return as objects or strings depending on driver)
+  const from_assets = typeof trade.from_assets === 'string'
+    ? JSON.parse(trade.from_assets)
+    : trade.from_assets;
+  const to_assets = typeof trade.to_assets === 'string'
+    ? JSON.parse(trade.to_assets)
+    : trade.to_assets;
 
   await transaction(async (client) => {
     // Transfer from_assets to to_team

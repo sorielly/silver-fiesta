@@ -5,9 +5,13 @@ import { redisClient, closeConnections } from './database/db';
 import { errorHandler } from './middleware/error-handler';
 import { authMiddleware } from './middleware/auth';
 
-// Import route handlers (will be created in phases)
+// Import route handlers
 import { authRouter } from './routes/auth';
 import { leaguesRouter } from './routes/leagues';
+import { teamsRouter } from './routes/teams';
+import { invitesRouter, inviteValidationRouter } from './routes/invites';
+import { lineupsRouter } from './routes/lineups';
+import { playersRouter } from './routes/players';
 
 const PORT = process.env.PORT || 3000;
 
@@ -32,6 +36,13 @@ async function startServer() {
 
   // API routes
   app.use('/v1/auth', authRouter);
+  app.use('/v1/invites', inviteValidationRouter); // Public invite validation
+  app.use('/v1/players', authMiddleware, playersRouter);
+  app.use('/v1/leagues/:league_id/invites', authMiddleware, invitesRouter);
+  app.use('/v1/leagues/:league_id/teams/:team_id/lineups', authMiddleware, lineupsRouter);
+  app.use('/v1/leagues/:league_id/teams/:team_id/roster', authMiddleware, playersRouter);
+  app.use('/v1/leagues/:league_id/teams', authMiddleware, teamsRouter);
+  app.use('/v1/leagues/:league_id/transactions', authMiddleware, playersRouter);
   app.use('/v1/leagues', authMiddleware, leaguesRouter);
 
   // WebSocket endpoint for drafts
